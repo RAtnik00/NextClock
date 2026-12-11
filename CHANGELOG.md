@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — December 11, 2026
+
+- Updated the NextClock package and settings icon.
+- Includes the wake-delay and AOD-transition changes from 1.2.1.
+
 ## 1.2.1 — December 11, 2026
 
 - Avoid applying the charging-return delay to ordinary iOS 15 wake transitions.

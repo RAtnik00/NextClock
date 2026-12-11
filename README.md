@@ -4,6 +4,12 @@
 
 Custom Lock Screen clocks for rootless iOS 15–18.
 
+## NextClock 1.2.2
+
+Updated NextClock icon with a turquoise clock ring on graphite. Includes the wake and AOD changes from 1.2.1.
+
+[Download 1.2.2](https://github.com/RAtnik00/NextClock/releases/tag/v1.2.2).
+
 ## NextClock 1.2.1
 
 - Avoid applying the charging-return delay to ordinary iOS 15 wake transitions.

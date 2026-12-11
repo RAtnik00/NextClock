@@ -6,5 +6,5 @@
 #elif defined(NC_LEGACY_BUILD)
 #define NC_VERSION @"1.1.1~legacy1"
 #else
-#define NC_VERSION @"1.2.1"
+#define NC_VERSION @"1.2.2"
 #endif
