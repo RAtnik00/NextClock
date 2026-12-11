@@ -4,6 +4,16 @@
 
 Custom Lock Screen clocks for rootless iOS 15–18.
 
+## NextClock 1.2.1
+
+- Avoid applying the charging-return delay to ordinary iOS 15 wake transitions.
+- Fall back to the Lock Screen traits when the cover-sheet AOD state is unavailable.
+- Refresh clock rendering synchronously during AOD transitions, with a guard against recursive layout.
+
+Includes arm64 and arm64e for rootless iOS 15–18. The reported wake delay and forced-AOD behavior on iPhone XS still require confirmation on affected devices.
+
+[Download 1.2.1](https://github.com/RAtnik00/NextClock/releases/tag/v1.2.1) or update from the [Sileo and Zebra repository](https://ratnik00.github.io/repo/).
+
 ## NextClock 1.2.0
 
 [Download the stable release](https://github.com/RAtnik00/NextClock/releases/tag/v1.2.0) or update from the [Sileo and Zebra repository](https://ratnik00.github.io/repo/).

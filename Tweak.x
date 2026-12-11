@@ -224,30 +224,44 @@ static NSString *NCFolder(BOOL wanted, NSString *pack) {
     return nil;
 }
 #ifdef NC_AOD_TEST
+// Read only scalar methods with a verified ABI. Forced AOD can expose its
+// state through traits even when the cover-sheet selector is unavailable.
+static BOOL NCReadLuminance(id object, SEL selector, double *value) {
+    if (!object) return NO;
+    Class cls = object_getClass(object);
+    if (NCMethodHasABI(cls, selector, @encode(NSInteger), @[])) {
+        NSInteger (*read)(id, SEL) = (NSInteger (*)(id, SEL))[object methodForSelector:selector];
+        *value = read(object, selector);
+    } else if (NCMethodHasABI(cls, selector, @encode(NSUInteger), @[])) {
+        NSUInteger (*read)(id, SEL) = (NSUInteger (*)(id, SEL))[object methodForSelector:selector];
+        *value = read(object, selector);
+    } else if (NCMethodHasABI(cls, selector, @encode(int), @[])) {
+        int (*read)(id, SEL) = (int (*)(id, SEL))[object methodForSelector:selector];
+        *value = read(object, selector);
+    } else if (NCMethodHasABI(cls, selector, @encode(double), @[])) {
+        double (*read)(id, SEL) = (double (*)(id, SEL))[object methodForSelector:selector];
+        *value = read(object, selector);
+    } else if (NCMethodHasABI(cls, selector, @encode(float), @[])) {
+        float (*read)(id, SEL) = (float (*)(id, SEL))[object methodForSelector:selector];
+        *value = read(object, selector);
+    } else {
+        return NO;
+    }
+    return isfinite(*value) && (*value == 0 || *value == 1 || *value == 2);
+}
 static BOOL NCAODActive(UIView *host) {
     Class coverSheet = NSClassFromString(@"CSCoverSheetViewController");
     SEL luminance = NSSelectorFromString(@"backlightLuminance");
     for (UIResponder *responder = host; responder; responder = responder.nextResponder) {
         if (![responder isKindOfClass:coverSheet]) continue;
-        Class cls = object_getClass(responder);
-        // iPhone 14 Pro on iOS 16.2 reports 0 off, 1 AOD, and 2 awake.
-        if (NCMethodHasABI(cls, luminance, @encode(NSInteger), @[])) {
-            NSInteger (*read)(id, SEL) = (NSInteger (*)(id, SEL))[responder methodForSelector:luminance];
-            return read(responder, luminance) == 1;
-        }
-        if (NCMethodHasABI(cls, luminance, @encode(NSUInteger), @[])) {
-            NSUInteger (*read)(id, SEL) = (NSUInteger (*)(id, SEL))[responder methodForSelector:luminance];
-            return read(responder, luminance) == 1;
-        }
-        if (NCMethodHasABI(cls, luminance, @encode(int), @[])) {
-            int (*read)(id, SEL) = (int (*)(id, SEL))[responder methodForSelector:luminance];
-            return read(responder, luminance) == 1;
-        }
-        if (NCMethodHasABI(cls, luminance, @encode(double), @[])) {
-            double (*read)(id, SEL) = (double (*)(id, SEL))[responder methodForSelector:luminance];
-            return read(responder, luminance) == 1;
-        }
+        double value;
+        // 0 off, 1 AOD, 2 awake. A valid cover-sheet value takes priority.
+        if (NCReadLuminance(responder, luminance, &value)) return value == 1;
         break;
+    }
+    double value;
+    if (NCReadLuminance(host.traitCollection, NSSelectorFromString(@"_backlightLuminance"), &value)) {
+        return value == 1;
     }
     return NO;
 }
@@ -518,13 +532,17 @@ static BOOL NCStatusSubtitleVisible(UIView *clockView) {
     // the battery. Do not wait for the subtitle's presentation layer to catch up.
     NSNumber *contentAlpha = objc_getAssociatedObject(clockView, &NCContentAlphaKey);
     BOOL systemHidingClock = contentAlpha && contentAlpha.doubleValue < 0.999;
-    if (systemHidingClock || NCRawStatusSubtitleVisible(clockView)) {
+    BOOL statusVisible = NCRawStatusSubtitleVisible(clockView);
+    if (statusVisible) {
         NSNumber *existingDeadline = objc_getAssociatedObject(clockView, &NCStatusReturnDeadlineKey);
         CFTimeInterval deadline = MAX(existingDeadline.doubleValue, CACurrentMediaTime() + 0.25);
         objc_setAssociatedObject(clockView, &NCStatusReturnDeadlineKey,
             @(deadline), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         return YES;
     }
+    // A normal wake fade also changes content alpha. It must not create a
+    // charging-return delay when no status subtitle has been presented.
+    if (systemHidingClock) return YES;
     NSNumber *deadline = objc_getAssociatedObject(clockView, &NCStatusReturnDeadlineKey);
     NSTimeInterval remaining = deadline.doubleValue - CACurrentMediaTime();
     if (!deadline || remaining <= 0) return NO;
@@ -874,7 +892,11 @@ static void NCLayoutClock(UIView *self, UIView *timeLabel, UIView *dateLabel, NS
 %hook SBFLockScreenDateView
 - (void)setContentAlpha:(CGFloat)alpha withSubtitleVisible:(BOOL)subtitleVisible {
     NSNumber *previousAlpha = objc_getAssociatedObject(self, &NCContentAlphaKey);
-    if (NCEnabled && previousAlpha && previousAlpha.doubleValue < 0.999 && alpha >= 0.999) {
+    NSNumber *statusDeadline = objc_getAssociatedObject(self, &NCStatusReturnDeadlineKey);
+    BOOL returningFromStatus = NCRawStatusSubtitleVisible(self) ||
+        statusDeadline.doubleValue > CACurrentMediaTime();
+    if (NCEnabled && returningFromStatus && previousAlpha &&
+        previousAlpha.doubleValue < 0.999 && alpha >= 0.999) {
         // The model alpha reaches one at the START of the return crossfade.
         // Wait for the enclosing UIKit/Core Animation duration before revealing
         // our replacement. Do not mistake the target value for completion.
@@ -1559,7 +1581,16 @@ static NSString *NCProbeLuminance(id object, SEL selector) {
     if (!NCEnabled) return;
     UIView *cover = self.viewIfLoaded;
     for (UIView *host in NCViews.allObjects) {
-        if (cover && [host isDescendantOfView:cover]) NCRequestClockLayout(host);
+        if (!cover || !host.window || ![host isDescendantOfView:cover]) continue;
+        if ([objc_getAssociatedObject(host, &NCLayoutInProgressKey) boolValue]) {
+            NCRequestClockLayout(host);
+            continue;
+        }
+        // Update static/animated glyphs before the system captures the AOD frame.
+        [UIView performWithoutAnimation:^{
+            [host setNeedsLayout];
+            [host layoutIfNeeded];
+        }];
     }
     NCUpdateSecondsTimer();
 #endif

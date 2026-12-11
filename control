@@ -1,6 +1,6 @@
 Package: com.ratnik00.nextclock
 Name: NextClock
-Version: 1.2.0
+Version: 1.2.1
 Architecture: iphoneos-arm64
 Description: Animated Lock Screen clocks for rootless iOS 15-18.
 Maintainer: RAtnik00

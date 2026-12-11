@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1 — December 11, 2026
+
+- Avoid applying the charging-return delay to ordinary iOS 15 wake transitions.
+- Fall back to the Lock Screen traits when the cover-sheet AOD state is unavailable.
+- Refresh clock rendering synchronously during AOD transitions, with a guard against recursive layout.
+
+Includes arm64 and arm64e for rootless iOS 15–18. The reported wake delay and forced-AOD behavior on iPhone XS still require confirmation on affected devices.
+
 ## 1.1.0 — October 23, 2026
 
 - iOS 15 charging: hide custom and stock time at the start of the system content transition; delay restoration until the return animation has elapsed, explicitly schedule the final layout, and preserve date placement during fading.
