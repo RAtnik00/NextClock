@@ -1,5 +1,8 @@
 include $(CURDIR)/BuildConfig.mk
-INSTALL_TARGET_PROCESSES = SpringBoard
+INSTALL_TARGET_PROCESSES = Preferences
+THEOS_DEVICE_IP := 192.168.0.105
+THEOS_DEVICE_PORT := 22
+THEOS_DEVICE_USER := root
 
 include $(THEOS)/makefiles/common.mk
 
