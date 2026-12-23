@@ -1,0 +1,156 @@
+// NextClock preferences. Keep format placeholders and filenames unchanged.
+"Enabled" = "启用NextClock";
+"DIGIT PACK" = "数字包";
+"Pack" = "数字包";
+"Manage packs" = "管理数字包";
+"Animation" = "动画";
+"Animated" = "动态";
+"Static" = "静态";
+"Still in Low Power Mode" = "低电量模式下保持静态";
+"ANIMATION SPEED" = "动画速度";
+"DIGIT SIZE" = "数字大小";
+"SPACING" = "间距";
+"VERTICAL OFFSET" = "垂直偏移";
+"TIME" = "时间";
+"Format" = "时间格式";
+"System" = "系统默认";
+"12-hour" = "12 小时制";
+"24-hour" = "24 小时制";
+"Hide date" = "隐藏日期";
+"COLOR" = "颜色";
+"Tint" = "着色";
+"Color" = "颜色";
+"Orange" = "橙色";
+"Red" = "红色";
+"Pink" = "粉色";
+"Purple" = "紫色";
+"Indigo" = "靛蓝色";
+"Blue" = "蓝色";
+"Green" = "绿色";
+"Yellow" = "黄色";
+"Teal" = "青绿色";
+"Black & white" = "黑白";
+"Grey" = "灰色";
+"Restart SpringBoard" = "重启 SpringBoard";
+"Reset settings" = "重置设置";
+"About" = "关于";
+"NEXTCLOCK" = "NEXTCLOCK";
+"NextClock" = "NextClock";
+"Anime" = "Anime";
+"Custom lock screen clocks for iOS 15 with static and animated digit packs." = "为 iOS 15 锁定屏幕打造的自定义时钟，支持静态和动态数字包。";
+"Developer: RAtnik00" = "开发者：RAtnik00";
+"Version: %@" = "版本：%@";
+"Author: %@" = "作者：%@";
+"User pack" = "用户数字包";
+"Bundled pack" = "内置数字包";
+"Use this pack" = "使用此数字包";
+"Delete pack" = "删除数字包";
+"Bundled packs are part of NextClock and cannot be deleted here." = "内置数字包属于 NextClock，无法在此处删除。";
+"INSTALLED" = "已安装";
+"IMPORT" = "导入";
+"Import a pack folder, ZIP or .nextclock archive. Packs contain digits 0–9 and colon in static/ or animated/. PNG, GIF and APNG are supported." = "导入数字包文件夹、ZIP 或 .nextclock 压缩包。数字包需在 static/ 或 animated/ 文件夹中包含数字 0–9 和冒号。支持 PNG、GIF 和 APNG 格式。";
+"Import pack…" = "导入数字包…";
+"OK" = "OK";
+"Delete pack?" = "删除数字包？";
+"Delete “%@”? You can import it again later." = "确定删除“%@”吗？之后仍可重新导入。";
+"Cancel" = "取消";
+"Delete" = "删除";
+"Delete failed" = "删除失败";
+"Choose a pack containing all digits 0–9 and colon in static/ or animated/. PNG, GIF and APNG are supported." = "请选择包含数字 0–9 和冒号的数字包，文件需位于 static/ 或 animated/ 文件夹中。支持 PNG、GIF 和 APNG 格式。";
+"Copied pack failed validation." = "复制的数字包未通过校验。";
+"Pack imported and selected." = "数字包已导入并选中。";
+"Import failed." = "导入失败。";
+"Reset settings?" = "重置设置？";
+"All clock settings will return to defaults. Installed packs will be kept." = "所有时钟设置都将恢复为默认值，已安装的数字包会保留。";
+"Reset" = "重置";
+"Archive exceeds 64 MB." = "压缩包大小超过 64 MB。";
+"Not a supported ZIP or .nextclock archive." = "不支持此 ZIP 或 .nextclock 压缩包。";
+"Unsupported ZIP structure." = "不支持此 ZIP 压缩包结构。";
+"Invalid ZIP directory." = "ZIP 压缩包目录无效。";
+"Archive is damaged or uses an unsupported format. Use a normal ZIP containing Info.plist and static/ or animated/." = "压缩包已损坏或格式不受支持。请使用标准 ZIP 压缩包，并确保其中包含 Info.plist 以及 static/ 或 animated/ 文件夹。";
+"Support the developer" = "支持开发者";
+"NextClock is free. Support is completely optional and does not unlock extra features." = "NextClock 是免费软件，是否支持开发者完全自愿，也不会解锁额外功能。";
+"Unable to open the support page. Please try again later." = "无法打开支持页面，请稍后重试。";
+"Show seconds" = "显示秒数";
+
+// 1.1.0 beta testing
+"BETA TESTING" = "测试版";
+"Export diagnostics" = "导出诊断信息";
+"iOS 16–18 support is experimental and has limited device testing. iOS 15 remains supported. Please report your model, exact iOS version and jailbreak." = "iOS 16–18 支持仍处于实验阶段，且仅在少量设备上进行过测试。iOS 15 仍受支持。反馈问题时请注明设备型号、准确的 iOS 版本和越狱环境。";
+"Custom lock screen clocks. iOS 15 supported; iOS 16–18 experimental beta." = "自定义锁定屏幕时钟。支持 iOS 15；iOS 16–18 为实验性测试版。";
+"No diagnostic report yet. Restart SpringBoard, lock and wake the device, then try again." = "尚无诊断报告。请重启 SpringBoard，锁定设备后再唤醒，然后重试。";
+
+
+"Experimental rootful build for iOS 12–14. Device testing required." = "适用于 iOS 12–14 的实验性 rootful 构建版本，需要在设备上测试。";
+
+"Preview & Profiles" = "预览与配置方案";
+
+"Preview" = "预览";
+
+"Favorites" = "收藏";
+
+"Double-tap to switch" = "轻点两下切换";
+
+"Choose at least two packs. Double-tap the clock digits to switch. Long-press remains available for wallpaper editing." = "至少选择两个数字包，然后轻点两下时钟数字即可切换。长按仍可用于编辑壁纸。";
+
+"Stable releases / Downgrade" = "稳定版 / 降级";
+
+"Draft only. Apply sends these settings to the Lock Screen." = "当前仅为草稿。点按“应用”后，这些设置才会应用到锁定屏幕。";
+
+"Apply" = "应用";
+
+"Applied" = "已应用";
+
+"Appearance applied. The enabled switch was not changed." = "外观设置已应用，启用开关的状态未更改。";
+
+"Missing pack. Install it or choose another pack." = "找不到此数字包，请先安装或选择其他数字包。";
+
+"Preview unavailable. Try a static pack." = "无法预览，请尝试使用静态数字包。";
+
+"Could not save settings." = "无法保存设置。";
+
+"Error" = "错误";
+
+"Configure clock" = "配置时钟";
+
+"Advanced" = "高级";
+
+"About & Support" = "关于与支持";
+
+"Appearance" = "外观";
+
+"Layout" = "布局";
+
+"The Lock Screen will restart. Your settings will be kept." = "锁定屏幕即将重新启动，设置将会保留。";
+
+"Date" = "日期";
+
+"Date font" = "日期字体";
+
+"Date size" = "日期大小";
+
+"Date weight" = "日期字重";
+
+"Rounded" = "圆体";
+
+"Serif" = "衬线体";
+
+"Monospaced" = "等宽字体";
+
+"Regular" = "常规";
+
+"Medium" = "中等";
+
+"Semibold" = "半粗体";
+
+"Bold" = "粗体";
+
+"Choose System for font and weight, and 100% size, to restore the original date appearance." = "字体和字重选择“系统”，大小设为 100%，即可恢复日期的原始外观。";
+
+"Lock Screen wallpaper" = "锁定屏幕壁纸";
+"Apply to current Lock Screen" = "应用到当前锁定屏幕";
+"Use global pack on this Lock Screen" = "在此锁定屏幕上使用全局数字包";
+"Could not read the selected Lock Screen." = "无法读取当前选中的锁定屏幕。";
+"Remove a wallpaper pack assignment before adding another." = "请先移除现有的壁纸数字包分配，再添加其他数字包。";
+"Pack saved for the current Lock Screen." = "数字包已保存到当前锁定屏幕。";
+"This Lock Screen uses the global pack." = "此锁定屏幕正在使用全局数字包。";
